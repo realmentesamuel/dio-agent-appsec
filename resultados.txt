@@ -1,0 +1,18 @@
+Python 3.12.16
+Login ficticio valido: True
+Senha incorreta recusada: True
+Nome com apostrofo tratado como dado: True
+test_arquivos_referenciados (test_appsec.TestIntegracaoSkill.test_arquivos_referenciados) ... ok
+test_frontmatter_e_etapas (test_appsec.TestIntegracaoSkill.test_frontmatter_e_etapas) ... ok
+test_registro (test_appsec.TestIntegracaoSkill.test_registro) ... ok
+test_apostrofo_em_nome_inexistente (test_appsec.TestLogin.test_apostrofo_em_nome_inexistente) ... ok
+test_apostrofo_literal (test_appsec.TestLogin.test_apostrofo_literal) ... ok
+test_consulta_parametrizada (test_appsec.TestLogin.test_consulta_parametrizada) ... ok
+test_login_valido (test_appsec.TestLogin.test_login_valido) ... ok
+test_senha_incorreta (test_appsec.TestLogin.test_senha_incorreta) ... ok
+test_usuario_inexistente (test_appsec.TestLogin.test_usuario_inexistente) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.507s
+
+OK

@@ -8,6 +8,56 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ---
 
+## Especialização AppSec — projeto Santander Cybersecurity
+
+Este fork mantém o DIO Agent e acrescenta uma especialização defensiva. O objetivo é guiar estudantes na análise de vulnerabilidades, com contexto e autorização antes de quaisquer ações, classificação de risco, correção e reteste. Nenhum modelo foi treinado; a extensão foi criada por instruções Markdown.
+
+### Arquivos criados ou alterados
+
+| Arquivo | Finalidade |
+|---|---|
+| [skills/vulnerability-analysis/SKILL.md](skills/vulnerability-analysis/SKILL.md) | Roteiro de análise defensiva, com perguntas de contexto e ficha de risco |
+| [skills/vulnerability-analysis/README.md](skills/vulnerability-analysis/README.md) | Explicação da skill para estudantes |
+| [agent/knowledge/security-basics.md](agent/knowledge/security-basics.md) | Vocabulário, tríade CIA, matriz e boas práticas |
+| [agent/persona.md](agent/persona.md) | Identidade de mentor AppSec |
+| [AGENTS.md](AGENTS.md) | Registro e gatilho da skill |
+| [app.py](app.py) | Login didático corrigido com SQLite em memória e consultas parametrizadas |
+| [test_appsec.py](test_appsec.py) | Testes da correção e da integração dos arquivos |
+| [casos-de-teste.md](casos-de-teste.md) | Análise do padrão inseguro e cenários de validação |
+| [resultados.txt](resultados.txt) | Registro real de execução dos testes Python |
+
+### Melhoria escolhida
+
+A análise recebe um formato padronizado: evidência, classificação, impacto (1 a 3), probabilidade (1 a 3), severidade (produto das notas), correção e validação. A matriz é didática, não CVSS. Um contexto insuficiente resulta em perguntas, não em uma nota inventada.
+
+### Como rodar no Hermes
+
+1. Instale e configure o Hermes conforme a [documentação oficial](https://hermes-agent.nousresearch.com/docs).
+2. Clone este fork e abra o terminal na raiz que contém AGENTS.md (por exemplo, pelo VS Code).
+
+```bash
+git clone https://github.com/realmentesamuel/dio-agent-appsec.git
+cd dio-agent-appsec
+hermes
+```
+
+3. Peça uma análise de segurança usando os prompts de [casos-de-teste.md](casos-de-teste.md).
+
+### Execução e evidências
+
+A demonstração Python não abre portas nem utiliza dados reais. Para repetir os testes locais (biblioteca padrão do Python 3):
+
+```bash
+python app.py
+python -m unittest -v test_appsec
+```
+
+O padrão inseguro foi descrito e revisado estaticamente; a implementação corrigida e os arquivos de integração foram verificados por testes automatizados. Os resultados reais estão no registro vinculado. Não foi executada uma conversa no Hermes nesta etapa; os prompts e as expectativas documentadas servem para validação posterior no harness. Não foram realizados ataques nem varreduras em sistemas externos.
+
+Repositório de origem: [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent).
+
+---
+
 ## ✨ Três palavras para começar
 
 - 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
@@ -57,6 +107,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Avalia contexto, riscos e correções de forma defensiva | "Pode revisar a segurança do meu login de laboratório?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
